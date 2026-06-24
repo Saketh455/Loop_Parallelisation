@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(FortranParallelPass LANGUAGES CXX)
+find_package(MLIR REQUIRED CONFIG)
+find_package(Flang REQUIRED CONFIG)
+add_library(LoopParallelizationPass SHARED LoopParallelizationPass.cpp)
+target_include_directories(LoopParallelizationPass PRIVATE ${MLIR_INCLUDE_DIRS} ${FLANG_INCLUDE_DIRS})
+target_link_libraries(LoopParallelizationPass PRIVATE MLIRIR MLIRPass FlangOptimizer)
+set_target_properties(LoopParallelizationPass PROPERTIES CXX_STANDARD 17)
